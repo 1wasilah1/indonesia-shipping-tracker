@@ -1,0 +1,486 @@
+{
+	"info": {
+		"_postman_id": "rapidapi-indonesia-shipping-tracker",
+		"name": "Indonesia Shipping Tracker API - RapidAPI",
+		"description": "Complete collection for testing Indonesia Shipping Tracker API on RapidAPI marketplace. Track shipments from 20+ Indonesian courier services.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get Supported Couriers",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/couriers",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"couriers"
+					]
+				},
+				"description": "Get list of all supported Indonesian courier services"
+			},
+			"response": []
+		},
+		{
+			"name": "Track Shipment (POST)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"resi\": \"{{tracking_number}}\",\n  \"courier\": \"{{courier_code}}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/track",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track"
+					]
+				},
+				"description": "Track shipment using POST method with JSON payload"
+			},
+			"response": []
+		},
+		{
+			"name": "Track Shipment (GET)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/track/{{courier_code}}/{{tracking_number}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track",
+						"{{courier_code}}",
+						"{{tracking_number}}"
+					]
+				},
+				"description": "Track shipment using GET method with URL parameters"
+			},
+			"response": []
+		},
+		{
+			"name": "Track JNE Package",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"resi\": \"JNE1234567890\",\n  \"courier\": \"jne\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/track",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track"
+					]
+				},
+				"description": "Example: Track JNE (Jalur Nugraha Ekakurir) package"
+			},
+			"response": []
+		},
+		{
+			"name": "Track J&T Express Package",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"resi\": \"JT1234567890\",\n  \"courier\": \"jnt\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/track",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track"
+					]
+				},
+				"description": "Example: Track J&T Express package"
+			},
+			"response": []
+		},
+		{
+			"name": "Track SiCepat Package",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/track/sicepat/SC1234567890",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track",
+						"sicepat",
+						"SC1234567890"
+					]
+				},
+				"description": "Example: Track SiCepat Ekspres package using GET method"
+			},
+			"response": []
+		},
+		{
+			"name": "Track Ninja Express Package",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"resi\": \"NX1234567890\",\n  \"courier\": \"ninja\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/track",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track"
+					]
+				},
+				"description": "Example: Track Ninja Xpress package"
+			},
+			"response": []
+		},
+		{
+			"name": "Track Pos Indonesia Package",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/track/pos/POS1234567890",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track",
+						"pos",
+						"POS1234567890"
+					]
+				},
+				"description": "Example: Track Pos Indonesia package"
+			},
+			"response": []
+		},
+		{
+			"name": "Track SPX (Shopee Express) Package",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"resi\": \"SPX1234567890\",\n  \"courier\": \"spx\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/track",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track"
+					]
+				},
+				"description": "Example: Track SPX Indonesia (Shopee Xpress) package"
+			},
+			"response": []
+		},
+		{
+			"name": "Track TIKI Package",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/track/tiki/TIKI1234567890",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track",
+						"tiki",
+						"TIKI1234567890"
+					]
+				},
+				"description": "Example: Track TIKI package"
+			},
+			"response": []
+		},
+		{
+			"name": "Track GoSend Package",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"resi\": \"GO1234567890\",\n  \"courier\": \"gosend\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/track",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track"
+					]
+				},
+				"description": "Example: Track GoSend (Gojek courier) package"
+			},
+			"response": []
+		},
+		{
+			"name": "Error Test - Invalid Courier",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"resi\": \"TEST123\",\n  \"courier\": \"invalid_courier\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/track",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track"
+					]
+				},
+				"description": "Test error handling with invalid courier code"
+			},
+			"response": []
+		},
+		{
+			"name": "Error Test - Missing Parameters",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-RapidAPI-Key",
+						"value": "{{rapidapi_key}}",
+						"type": "text"
+					},
+					{
+						"key": "X-RapidAPI-Host",
+						"value": "{{rapidapi_host}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"resi\": \"TEST123\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/track",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"track"
+					]
+				},
+				"description": "Test error handling with missing courier parameter"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://indonesia-shipping-tracker.p.rapidapi.com",
+			"type": "string"
+		},
+		{
+			"key": "rapidapi_key",
+			"value": "YOUR_RAPIDAPI_KEY_HERE",
+			"type": "string"
+		},
+		{
+			"key": "rapidapi_host",
+			"value": "indonesia-shipping-tracker.p.rapidapi.com",
+			"type": "string"
+		},
+		{
+			"key": "tracking_number",
+			"value": "TEST1234567890",
+			"type": "string"
+		},
+		{
+			"key": "courier_code",
+			"value": "jne",
+			"type": "string"
+		}
+	]
+}
